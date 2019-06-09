@@ -14,7 +14,7 @@ La Mesa puede estar vacía o tener Bloques.
 2. En ese momento se comunica con la App enviándole la altura del Bloque.
 3. La maquina recibe la lista de cortes que debe realizar sobre el Bloque.
 4. Verifica que las alturas de los cortes no sumen mas que la altura de Bloque.
-5. Si está bien posiciona la sierra a la altura del siguiente corte empezando de arriba hacia abajo.
+5. Si está bien, posiciona la sierra a la altura del siguiente corte empezando de arriba hacia abajo.
 6. Avanza la mesa hasta detectar el fin del Bloque.
 7. Detiene la sierra y retrocede la mesa hasta detectar el comienzo del Bloque.
-8. Sigue con el   
+8. Sigue con el siguiente corte hasta que termina de cortar todo el Bloque.
