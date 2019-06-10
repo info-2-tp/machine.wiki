@@ -1,1 +1,1 @@
-Welcome to the machine wiki!
+**[Definición Funcional](https://github.com/info-2-tp/machine/wiki/Descripci%C3%B3n-Funcional)**
