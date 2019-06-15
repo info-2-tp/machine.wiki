@@ -26,7 +26,8 @@ Este comando sirve para ver, o crear ramas, cuando trabajemos en alguna tarea va
 
 Para entender mas sobre branches (ramas) ver este link [Branches](https://es.atlassian.com/git/tutorials/using-branches)
 
-### checkout
+### git checkout
+Este comando se usa para varias cosas, pero nosotros solo lo vamos a usar para cambiar de branch en el que estamos.
 Este comando lo tenemos que hacerlo una sola vez para bajarnos el proyecto, los parametros se los paso una vez tengamos el proyecto subido.
 <pre>
 git checkput
