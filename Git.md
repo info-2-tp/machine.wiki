@@ -143,5 +143,7 @@ Les paso como yo tengo configurado mi .gitignore
 # Para no tener que poner usuario y password
 * **Generar SSH key:** Escribir el siguiente comando: <pre>ssh-keygen -t rsa -C "your_email@youremail.com"</pre>
 * **Copiar la Key:** Es todo el archivo "id_rsa.pub" que aparece en la ruta que dice. Abrir el archivo con un editor de texto y copiar **TODO** exactamente.
-* **Agregar la KEY a github:** acá: [[https://github.com/settings/ssh]], seleccionar (en el menu de la izquierda) SSH and GPG Keys,  y agregar una nueva key, en "New ssh Key" hay que poner el contenido del archivo "id_rsa.pub" generalmente se encuentra la carpeta "[Carpeta de usuario]/.ssh"
+* **Agregar la KEY a github:** acá: [[https://github.com/settings/ssh]], seleccionar (en el menu de la izquierda) SSH and GPG Keys,  y agregar una nueva key, en "New ssh Key" hay que poner el contenido del archivo "id_rsa.pub" generalmente se encuentra la carpeta "~/.ssh"
 * **Configurar Usuario:** ir a la consola de git y ejecutar el comando <pre>git congig --global user.mail "tumail"</pre>
+
+**Nota:** Tanto `.gitconfig` como `.ssh` son archivos ocultos.
