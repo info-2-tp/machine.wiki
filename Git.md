@@ -1,2 +1,3 @@
 # Instalación
-Tiene que bajarse algun cliente git, yo por ejemplo (como uso guindos) lo saqué de acá: [[http://code.google.com/p/msysgit/downloads/list]], tambien pueden acceder a un cliente desde acá: [[http://git-scm.com/download]]
+Tiene que bajarse algun cliente git.
+Desde Linux: `apt-get install git`
