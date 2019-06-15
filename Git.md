@@ -4,7 +4,8 @@ Desde Linux: `apt-get install git`
 
 # Comandos basicos
 Solo detallo los comandos que vamos a usar siempre para commitear y updatear.
-** Nota:** Recomiendo usar los comandos de git en la carpeta root del proyecto.
+
+**Nota:** Recomiendo usar los comandos de git en la carpeta root del proyecto.
 
 ### git status
 Para saber si la carpeta en la que estamos está siendo administrada por git, usar el comando :`git status`, este comando te va a dar información de estado de tu carpeta, el espacio de staging y de el repositorio local.
