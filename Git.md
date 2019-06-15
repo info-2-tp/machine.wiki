@@ -46,7 +46,7 @@ Este comando agrega los cambios al **stage**, esos cambios que se agregan al sta
 
 * `git add .` Agrega todos los archivos que están en la carpeta actual y los de sus carpetas hijas.
 * `git add archivo` Agrega solo el archivo _archivo_
-* `git add -p' Es un comando interactivo, te mustra cambio por cambio y vos elegis si agregarlo o no.
+* `git add -p` Es un comando interactivo, te mustra cambio por cambio y vos elegis si agregarlo o no.
 
 
 ### git commit
@@ -59,7 +59,7 @@ Este comando sube al repositorio remoto todos los commits.
 * `git push origin mi_branch` Sube todos los commits de mi_branch a mi_branch del repositorio remoto
 * `git push origin HEAD` Sube todos los commits del branch en donde estemos parados. 
 
-### Paso a paso
+# Paso a paso
 1. Al comenzar una tarea
    * `git pull origin master`
    * `git branch mi_branch`
@@ -71,60 +71,77 @@ Este comando sube al repositorio remoto todos los commits.
 3. Al terminar (no trabajamos mas en mi_branch
    * `git checkout master`
 
-### Manual
-Si quieren saber mas, acá está el manual: [[http://schacon.github.com/git/gittutorial.html]]
+# Cosas útiles
+Archivo `.gitconfig` en este archivo pueden settear algunas cosas, como por ejemplo, para que no te pida el usuario cada vez que vas a hacer un push, podes settear esto <pre>
+[user]
+  
+name = Marcelo Pasut
 
-***
+mail = pasutmarcelo@gmail.com
 
-## Maven
-Maven es una muy potente herramienta de construcción de proyectos, esta herramienta nos ayuda a armar los entregables y a configurar todas las dependencia entre proyectos y bibliotecas, asi como las configuraciones para los diferentes ambientes.
-Incluso hasta puede hacerte el deploy.
+email = pasutmarcelo@gmail.com </pre>
 
-### Instalación
-Se lo pueden bajar desde acá: [[http://maven.apache.org/download.html]], cualquiera que sea version 3.
-Solo tienen que descomprimirlo y settear las variables de entorno.
-M2_HOME: es la ruta a la carpeta root de maven
-PATH: tienen que agregar la carpeta "bin" seria "%M2_HOME%/bin"
+Les paso como yo tengo configurado mi .gitignore
+<pre>
+[alias]
+  ft = fetch
+  ftp = fetch -p
+  st = status
+  stt = status -s
+  sttt = status -s .
+  ci = commit
+  cim = commit -m
+  ciam = commit -a -m
+  unstage = reset HEAD
+  uncommit = reset --soft HEAD^
+  br = branch
+  bra = branch -a
+  co = checkout
+  cob = checkout -B
+  df = diff
+  l = log --graph --color --decorate=short
+  lg = log --stat
+  up = pull --rebase origin master
+  upwith = pull --rebase origin
+#  udeleteallremotemerged = branch -r --merged master | sed 's/ *origin///' | grep -v 'master$' | xargs -I% git push origin :%
+  lsremotemerged = branch -a --merged|grep -v 'remotes/origin/HEAD'|grep -v remotes/origin/master|grep -v ^'*'
+  dc = diff --cached
+  ph = push origin HEAD
+  phf = push origin HEAD -f
+  #cleanmb = branch --merged |grep -v "*" |xargs -n 1 git branch -d
+[color]
+  ui = auto
 
-### Uso
-Para los que no se van a encargar de la arquitectura (las nenas) solo van a usar dos comandos.
-Comando que compila e instala el proyecto
-<pre>mvn clean install</pre>
+[color "branch"]
+  current = yellow reverse
+  local = yellow
+  remote = green
 
-El proximo no se usa siempre, solo se usaria al principio o cada vez que se modifique algo relacionado con la construcción del proyecto.
-Es el comando que genera la metadata para transformarlo en un proyecto eclipse, para poder usar el IDE
-<pre>mvn eclipse:eclipse</pre>
+[color "diff"]
+  meta = yellow bold
+  frag = magenta bold
+  old = red bold
+  new = green bold
 
-### Manual
-El manual es muy completo e interminable pero pueden ver el quick start: [[http://maven.apache.org/users/index.html]]
+[color "status"]
+  added = yellow
+  changed = green
+  untracked = cyan
 
-***
+[user]
+  name = Marcelo Pasut
+	mail = pasutmarcelo@gmail.com
+  email = pasutmarcelo@gmail.com
 
-## Eclipse
-### Instalación
-Solo se lo tienen que bajar y descomprimir
-Tienen que instalarse la version JEE por que vamos a usar la Web tools platform (wtp).
+[core]
+  editor = vim
 
-### Android Plugin
-**Nota:** seguramente primero tienen que instalarse el SDK que está explicado abajo.
-Se van a tener que instalar el plugin de Android, lo pueden instalar siguiendo los pasos despues de haber lebantado eclipse
-* Help --> Install new software
-* En Work with: boton add
-* En el cuadro de dialogo, en name: "ADT" y en location: https://dl-ssl.google.com/android/eclipse/
-* seleccionan todo y siguen con los siguientes pasos.
+[includeIf "gitdir:~/informatica1/"]
+    path = ~/informatica1/.gitconfig
+</pre>
 
-### M2Eclipse plugin
-Si quieren tambien pueden bajarse este plugin, para poder usar maven desde eclipse.
-
-***
-
-## ADK (SDK de android)
-Ya viene con el AVD para poder crear emuladores de dispositivos.
-### Instalación
-Se lo pueden bajar de acá: [[http://developer.android.com/sdk/index.html]]
-Los pasos para la instalación estan acá: [[http://developer.android.com/sdk/installing.html]] jeje
-A la hora de seleccionar las plataforma seguramente vamos a estar usando las versiones 2.x o 4.x
-La 1.x es para dispositivos viejos (no touch)
-La 2.x es para celulares
-la 3.x es para tablets
-y la 4.x es para tablests y celulares
+# Para no tener que poner usuario y password
+* **Generar SSH key:** Escribir el siguiente comando: <pre>ssh-keygen -t rsa -C "your_email@youremail.com"</pre>
+* **Copiar la Key:** Es todo el archivo "id_rsa.pub" que aparece en la ruta que dice. Abrir el archivo con un editor de texto y copiar **TODO** exactamente.
+* **Agregar la KEY a github:** acá: [[https://github.com/settings/ssh]], seleccionar (en el menu de la izquierda) SSH Keys,  y agregar una nueva key, en "KEY" hay que poner el contenido del archivo "id_rsa.pub" generalmente se encuentra la carpeta "[Carpeta de usuario]/.ssh"
+* **Configurar Usuario:** ir a la consola de git y ejecutar el comando <pre>git congig --global user.mail "tumail"</pre>
