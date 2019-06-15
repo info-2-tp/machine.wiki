@@ -27,46 +27,49 @@ Este comando sirve para ver, o crear ramas, cuando trabajemos en alguna tarea va
 Para entender mas sobre branches (ramas) ver este link [Branches](https://es.atlassian.com/git/tutorials/using-branches)
 
 ### git checkout
-Este comando se usa para varias cosas, pero nosotros solo lo vamos a usar para cambiar de branch en el que estamos.
-Este comando lo tenemos que hacerlo una sola vez para bajarnos el proyecto, los parametros se los paso una vez tengamos el proyecto subido.
-<pre>
-git checkput
-</pre>
-### add
-Este comando sube todos nuestros cambios a nuestro repositorio local desde la carpeta root del proyecto.
-<pre>
-git add --all
-</pre>
-Si queremos subir solo algunos archivos o carpetas, nos tenemos que dirigir a la carpeta que lo contiene y:
-<pre>
-git add file1, file2, carpeta
-</pre>
-### commit
+Este comando se usa para varias cosas, pero nosotros solo lo vamos a usar para cambiar de branch en el que estamos. **Importante** Tenemos que crear un nuevo branch para cada tarea que tengamos.
+
+`git checkout mi_branch` Nos paramos en el branch **mi_branch**, a partir de acá vamos a estar trabajando en el branch **mi_branch**.
+
+### git pull
+Se usa para bajarse todos los cambios que hay en el repositorio remoto.
+`git pull origin master` este comando se trae todo lo que está en el branch master del repositorio remoto.
+
+**Nota:** Hay que tener cuidado de traerse en el branch en el que estamos para no hacer lio, antes de hacer un pull, verificar en que branch estamos haciendo `git branch`.
+
+**Importante:** Siempre deberiamos tener el branch **master** actualizado, no es tan importante mantener actualizado los demas branches.
+
+**Nota:** **origin** es una forma de decirle a que repositorio remoto estamos apuntando, origin es el repositorio remoto por defecto, pero podriamos tener otros repositorios remotos, nosotros solo vamos a usar origin.
+
+### git add
+Este comando agrega los cambios al **stage**, esos cambios que se agregan al stage son los que van a entrar en el commit. Podriamos no querer commitear todos los cambios.
+
+* `git add .` Agrega todos los archivos que están en la carpeta actual y los de sus carpetas hijas.
+* `git add archivo` Agrega solo el archivo _archivo_
+* `git add -p' Es un comando interactivo, te mustra cambio por cambio y vos elegis si agregarlo o no.
+
+
+### git commit
 Este comando hace el commit de lo que subimos hacie nuestro repositorio local.
-<pre>
-git commit -m "algun comentario"
-</pre>
-### pull
-Este comando me trae a mi repositorio local todos los cambios subidos por los demas integrantes del equipo.
-Seria como el "update" o "up" de SVN.
-<pre>
-git pull origin master
-</pre>
-"master" es el head del proyecto, si en algun momento tenemos que trabajar sobre un branch ahi va el nombre del branch
-### push
-Este comando sube al master todos nuestros cambios.
-Seria como el "commit" de SVN.
-<pre>
-git push origin master
-</pre>
+`git commit -m "algun comentario"`
+
+### git push
+Este comando sube al repositorio remoto todos los commits.
+* `git push origin master` sube todos los commits de master (no deberiamos usarlo)
+* `git push origin mi_branch` Sube todos los commits de mi_branch a mi_branch del repositorio remoto
+* `git push origin HEAD` Sube todos los commits del branch en donde estemos parados. 
+
 ### Paso a paso
-Si solo queremos hacer un update tenemos que hacer un solo paso
-Ir a la carpeta del proyecto y hacer un <pre>git pull origin master</pre>
-Si queremos subir algo, en ese orden:
-* git add --all
-* git commit -m "bug fix"
-* git pull origin master
-* git push origin master
+1. Al comenzar una tarea
+   * `git pull origin master`
+   * `git branch mi_branch`
+   * `git checkout mi_branch`
+2. Hacer lo que tengamos que hacer y luego
+   * `git add .`
+   * `git commit -m "algun comentario"
+   * `git push origin mi_branch` o `git push origin HEAD`
+3. Al terminar (no trabajamos mas en mi_branch
+   * `git checkout master`
 
 ### Manual
 Si quieren saber mas, acá está el manual: [[http://schacon.github.com/git/gittutorial.html]]
