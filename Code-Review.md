@@ -19,7 +19,7 @@ Una vez que hicimos un `git push` de nuestro branch.
 ![](https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.37.47.png)
 
 * Al entrar al pull request, tenemos que ir a **"files changed"** para ver solo los cambios que se hicieron.
-https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.38.18.png
+![](https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.38.18.png)
  
 * Veremos solo los cambios que se hicieron.
 ![](https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.38.48.png)
@@ -27,6 +27,7 @@ https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%
 * Cuando hayamos visto todos los cambios, podemos comentar algo (para que se arregle o mejore) o aprobar el cambio, presionando en el boton Review Changes.
 ![](https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.40.07.png)
 
-* Cuando todos hayamos aprobado los cambios, el ultimo en revisar puede hacer el merge, presionando el boton **"Merge pull request"** y listo, el merge fue realizado, ahora la rama **master** tiene lo cambios de nuestro branch.
+* Cuando todos hayamos aprobado los cambios, el ultimo en revisar puede hacer el merge, presionando el boton **"Merge pull request"** en la pantalla de los pull requests, y listo, el merge fue realizado, ahora la rama **master** tiene lo cambios de nuestro branch.
+![](https://github.com/info-2-tp/machine/blob/master/images/Captura%20de%20Pantalla%202019-06-15%20a%20la(s)%2021.41.04.png)
 
 
